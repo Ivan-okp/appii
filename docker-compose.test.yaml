@@ -1,0 +1,27 @@
+services:
+  test_users_app:
+    build:
+      context: .
+    container_name: test_users_app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - test_db
+    environment:
+      ASYNC_DATABASE_URL: postgresql+asyncpg://postgres:password@db:5432/mydatabase
+      SYNC_DATABASE_URL: postgresql+psycopg2://postgres:password@db:5432/mydatabase
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./users/src:/app
+
+  test_db:
+    image: postgres:17-alpine
+    container_name: postgres_test
+    environment:
+      POSTGRES_USER: test_db
+      POSTGRES_PASSWORD: test_user
+      POSTGRES_DB: test_password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test_user -d test_db"]
+      interval: 5s
+      retries: 5

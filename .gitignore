@@ -1,0 +1,16 @@
+### PyCharm ###
+.idea/
+*.iws
+*.iml
+*.ipr
+!.idea/runConfigurations/
+
+### Python ###
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+build/
+dist/
